@@ -112,6 +112,13 @@ vim.api.nvim_create_autocmd("BufEnter", {
     vim.opt.filetype = "psl"
   end,
 })
+vim.api.nvim_create_autocmd("BufEnter", {
+  pattern = "*.wrun",
+  group = augroup_custom_filetype,
+  callback = function()
+    vim.opt.filetype = "typescript"
+  end,
+})
 
 -- === "g"s
 vim.g.autoformat = false
