@@ -303,6 +303,11 @@ return {
         clang_format = {
           prepend_args = { "--style={BasedOnStyle: Google, IndentWidth: 4, AllowShortFunctionsOnASingleLine: Empty}" },
         },
+        -- Prettier reads ignore patterns from cwd by default; `$HOME/.gitignore` is `*`,
+        -- which made <leader>cf silently no-op when nvim was started from `$HOME`.
+        prettier = {
+          prepend_args = { "--ignore-path", vim.fn.stdpath("config") .. "/.prettierignore" },
+        },
       },
     },
   },
