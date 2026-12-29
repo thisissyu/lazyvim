@@ -926,6 +926,9 @@ return {
           },
         },
         grep = {
+          -- Re-run ripgrep when <leader>sR unhides a live_grep picker.
+          -- Without this, fzf-lua resumes the old result stream.
+          _resume_reload = true,
           actions = {
             ["alt-h"] = false,
             ["alt-i"] = false,
