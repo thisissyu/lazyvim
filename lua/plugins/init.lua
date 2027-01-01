@@ -1306,9 +1306,11 @@ return {
     -- https://github.com/Zeioth/markmap.nvim/compare/main...MarcoBuess:markmap.nvim:main
     -- https://github.com/Zeioth/markmap.nvim/pull/8/files
     -- https://github.com/Zeioth/markmap.nvim/pull/6/files
-    build = "npm install -g markmap-cli",
+    build = "npm install -g git+ssh://git@github.com/thisissyu/markmap.git#main",
     cmd = { "MarkmapOpen", "MarkmapSave", "MarkmapWatch", "MarkmapWatchStop" },
-    opts = {}, -- NOTE: Must manually declare this.
+    opts = {
+      html_output = "",
+    },
   },
   {
     "linux-cultist/venv-selector.nvim",
